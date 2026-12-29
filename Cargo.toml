@@ -1,0 +1,27 @@
+[package]
+name = "tiersweep"
+version = "0.1.0"
+edition = "2024"
+description = "Disk cleanup that also puts files on the right drive: fast drives for what needs speed, slow drives for the rest."
+repository = "https://github.com/dimakobf/TierSweep"
+publish = false
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+
+# The shipped exe: small and fast. Changing these settings changes the exe size,
+# so it goes through the size budget in ci/exe-size-budget.txt.
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
